@@ -1,0 +1,13 @@
+const { test, expect } = require("@playwright/test");
+
+test("SauceDemo Login Test", async ({ page }) => {
+  await page.goto("/"); // uses baseURL from config
+
+  await page.fill("#user-name", "standard_user");
+  await page.fill("#password", "secret_sauce");
+
+  await page.click("#login-button");
+
+  await expect(page).toHaveURL(/inventory/);
+  await expect(page.locator(".title")).toHaveText("Products");
+});
